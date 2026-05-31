@@ -1,0 +1,22 @@
+[
+  {
+    "name": "幻兽演武场",
+    "npcs": [
+      {
+        "alias": "ME_NC_DogMan_0001",
+        "label": "飞凤",
+        "type": "boss"
+      }
+    ]
+  },
+  {
+    "name": "铁血修炼场",
+    "npcs": [
+      {
+        "alias": "ME_NC_DogMan_0001",
+        "label": "铁拳",
+        "type": "boss"
+      }
+    ]
+  }
+]

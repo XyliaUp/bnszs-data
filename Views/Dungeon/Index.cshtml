@@ -1,0 +1,94 @@
+@{
+    Layout = "~/Views/Layout.cshtml";
+    ViewData["Title"] = "奖励查询";
+    ViewData["Nav"] = "dungeon";
+}
+
+@section Head {
+    <link href="/static/css/reward.css" rel="stylesheet">
+}
+
+<div id="app">
+    <div class="reward-search">
+        <input type="text" placeholder="搜索副本或Boss..." v-model="searchQuery" v-on:input="onSearchInput" />
+    </div>
+
+    <div class="reward-filters">
+        <label class="filter-check">
+            <input type="checkbox" v-model="showPersonal" v-on:change="onFilterChange" />
+            <span>个人掉落</span>
+        </label>
+        <label class="filter-check">
+            <input type="checkbox" v-model="showCommon" v-on:change="onFilterChange" />
+            <span>队伍掉落</span>
+        </label>
+    </div>
+
+    <div v-if="loading" class="loading-spinner">
+        <div class="spinner"></div>
+        <span>加载中...</span>
+    </div>
+
+    <div v-else-if="dungeons.length > 0" class="reward-grid">
+        <div v-for="dungeon in filteredDungeons" :key="dungeon.name" class="reward-dungeon-section">
+            <h2 class="dungeon-title">{{ dungeon.name }}</h2>
+            <div class="reward-cards-grid">
+                <div v-for="npc in dungeon.Npcs" :key="npc.Alias" class="reward-card">
+                    <div class="reward-card-header">
+                        <div class="reward-card-title-row">
+                            <span class="reward-boss-name">{{ npc.Name }}</span>
+                            <span v-if="npc.Type === 'boss'" class="reward-type-badge">Boss</span>
+                        </div>
+                    </div>
+
+                    <div class="reward-card-body">
+                        <template v-for="reward in npc.parsedRewards" :key="reward.Type">
+                            <div class="reward-group" :class="{ 'reward-group-difficulty': reward.Type.startsWith('difficulty-'), 'reward-group-collapsed': !isGroupExpanded(reward.Type) }">
+                                <div class="reward-group-header" v-on:click="toggleGroup(reward.id)">
+                                    <span class="reward-group-label">{{ reward.label }}</span>
+                                    <span class="reward-group-toggle">{{ isGroupExpanded(reward.id) ? '▼' : '▶' }}</span>
+                                </div>
+
+                                <div class="reward-group-content" v-show="isGroupExpanded(reward.id)">
+                                    <div v-for="group in reward.groups" :key="group.name" class="reward-sub-group">
+                                        <div class="reward-sub-group-header">
+                                            <span class="reward-sub-group-name">{{ group.name }}</span>
+                                            <span v-if="group.obtainableCount > 1" class="reward-obtainable">(可获取 {{ group.obtainableCount }})</span>
+                                        </div>
+
+                                        <ul class="reward-item-list">
+                                            <li v-for="(item, idx) in group.items" :key="item.id + '-' + idx" class="reward-item-row"
+                                                v-on:mouseenter="onItemEnter($event, item.id)"
+                                                v-on:mouseleave="onItemLeave">
+                                                <div class="reward-item-icon" :class="'grade-' + item.grade">
+                                                    <img :src="getIcon(item.id)" :alt="item.name" onerror="this.style.display='none'" />
+                                                </div>
+                                                <div class="reward-item-info">
+                                                    <span class="reward-item-name" :class="'grade-' + item.grade">{{ item.name }}</span>
+                                                    <span v-if="item.min !== undefined && item.max !== undefined && item.min !== item.max" class="reward-item-count">{{ item.min }}~{{ item.max }}</span>
+                                                    <span v-else-if="item.min > 1" class="reward-item-count">x{{ item.min }}</span>
+                                                </div>
+                                                <div class="reward-item-prob" v-if="formatItemProb(item)">
+                                                    {{ formatItemProb(item) }}
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div v-else class="empty-state">
+        <div class="icon">🎁</div>
+        <p>暂无奖励数据</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="/static/js/reward.js"></script>
+}

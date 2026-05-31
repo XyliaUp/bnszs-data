@@ -1,0 +1,153 @@
+.card-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.card-chip:hover {
+    border-color: var(--accent-blue);
+    background: var(--bg-hover);
+}
+
+.card-chip .card-img {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.card-chip .card-count {
+    color: var(--accent-gold);
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.card-chip .card-point {
+    color: var(--accent-blue);
+    font-size: 11px;
+}
+
+.card-detail-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: overlayFadeIn 0.15s ease;
+}
+
+.card-detail-panel {
+    position: relative;
+    width: 380px;
+    max-width: 95vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid #2a2a4a;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    animation: tooltipSlideIn 0.2s ease;
+    padding: 20px;
+}
+
+.card-detail-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(90deg, #8a3a0a, #FF7802);
+}
+
+.card-detail-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: var(--text-secondary);
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    z-index: 10;
+}
+
+.card-detail-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+}
+
+.card-detail-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    object-fit: contain;
+}
+
+.card-detail-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.card-detail-alias {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: monospace;
+    margin-bottom: 12px;
+}
+
+.card-detail-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    margin: 12px 0;
+}
+
+.card-detail-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #c0c8d4;
+    margin-bottom: 12px;
+}
+
+.card-detail-info {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.card-detail-info .card-count {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.card-detail-info .card-point {
+    color: var(--accent-blue);
+}

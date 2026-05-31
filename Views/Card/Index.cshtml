@@ -1,0 +1,328 @@
+@{
+    Layout = "~/Views/Layout.cshtml";
+    ViewData["Title"] = "卡牌查询";
+    ViewData["Nav"] = "card";
+}
+
+@section Head {
+    <link href="/static/css/card.css" rel="stylesheet">
+}
+
+<div id="app">
+    <div class="season-tabs" v-if="seasons.length > 1">
+        <div class="season-tab" :class="{ active: currentSeason === null }" v-on:click="selectSeason(null)">全部</div>
+        <div v-for="s in seasons" :key="s" class="season-tab" :class="{ active: currentSeason === s }"
+             v-on:click="selectSeason(s)">{{ seasonName(s) }}</div>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="搜索卡牌集..." v-model="searchQuery" v-on:input="onSearchInput" />
+    </div>
+
+    <div v-if="loading && collections.length === 0" class="loading-spinner">
+        <div class="spinner"></div>
+        <span>加载中...</span>
+    </div>
+
+    <template v-else-if="collections.length > 0">
+        <div class="collections-grid">
+            <div v-for="col in collections" :key="col.id" class="collection-card" :class="'grade-' + col.collectionGrade">
+                <div class="collection-header">
+                    <span class="collection-count-badge" :class="'grade-' + col.collectionGrade">{{ col.cardCount }}</span>
+                    <span class="collection-name" :class="'grade-' + col.collectionGrade">{{ col.name }}</span>
+                </div>
+                <div class="collection-body">
+                    <div class="collection-cards-row">
+                        <div v-for="card in col.cards" :key="card.alias" class="card-chip" v-on:click="openCardDetail(card)">
+                            <img v-if="card.imageUrl" class="card-img" :src="card.imageUrl" :alt="card.item" onerror="this.style.display='none'" />
+                            {{ card.item || card.alias }}
+                            <span class="card-count" v-if="card.requiredCount > 1">x{{ card.requiredCount }}</span>
+                            <span class="card-point" v-if="card.point">{{ card.point }}pt</span>
+                        </div>
+                    </div>
+                    <div class="collection-detail-section">
+                        <div v-if="col.abilities && col.abilities.length > 0" class="ability-list">
+                            <div v-for="ab in col.abilities" :key="ab.name" class="ability-row">
+                                <span class="ability-left">
+                                    <span class="ability-range-badge">{{ ab.activatePointRange }}</span>
+                                    <span class="ability-name">{{ getAbilityName(ab.name) }}</span>
+                                </span>
+                                <span class="ability-value" :class="'grade-' + col.collectionGrade">
+                                    <template v-if="ab.percentRate > 0">{{ (ab.value * ab.percentRate / 1000) % 1 === 0 ? (ab.value * ab.percentRate / 1000) : (ab.value * ab.percentRate / 1000).toFixed(1) }}%</template>
+                                    <template v-else>{{ ab.value }}</template>
+                                </span>
+                            </div>
+                        </div>
+                        <div v-if="col.effects && col.effects.length > 0" class="effect-list">
+                            <div v-for="ef in col.effects" :key="ef.name" class="effect-row">
+                                <span class="ability-range-badge grade-3">{{ ef.activatePointRange }}</span>
+                                <span class="effect-desc">{{ ef.name }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="collection-footer">
+                    <div class="activate-point">
+                        激活点数: <span>{{ col.collectionActivatePoint }}</span>
+                    </div>
+                    <div class="completion-reward" v-if="col.completionReward">
+                        🎁 {{ col.completionReward.name }} x{{ col.completionReward.count }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div ref="sentinel" class="scroll-sentinel"></div>
+
+        <div v-if="loadingMore" class="loading-more">
+            <div class="spinner"></div>
+            <span>加载更多...</span>
+        </div>
+        <div v-else-if="!hasMore && collections.length > 0" class="no-more">已加载全部</div>
+    </template>
+
+    <div v-else-if="!loading" class="empty-state">
+        <div class="icon">🃏</div>
+        <p>暂无卡牌数据</p>
+    </div>
+
+    <teleport to="body">
+        <div
+            v-if="selectedCard"
+            class="card-detail-overlay"
+            v-on:click.self="selectedCard = null"
+        >
+            <div class="card-detail-panel">
+                <button class="card-detail-close" v-on:click="selectedCard = null">✕</button>
+                <img v-if="selectedCard.imageUrl" class="card-detail-img" :src="selectedCard.imageUrl" :alt="selectedCard.item" onerror="this.style.display='none'" />
+                <div class="card-detail-name">{{ selectedCard.item.name  }}</div>
+                <div class="card-detail-alias">{{ selectedCard.alias }}</div>
+                <div class="card-detail-divider"></div>
+                <div class="card-detail-desc" v-if="selectedCard.desc" v-html="selectedCard.desc"></div>
+                <div class="card-detail-info">
+                    <span class="card-count">x{{ selectedCard.requiredCount }}</span>
+                    <span class="card-point" v-if="selectedCard.point">{{ selectedCard.point }}pt</span>
+                </div>
+            </div>
+        </div>
+    </teleport>
+</div>
+
+@section Scripts {
+    <script src="/static/js/item.js"></script>
+    <script>
+const { createApp, ref, computed, onMounted, onBeforeUnmount, nextTick } = Vue;
+
+const SEASON_NAMES = {
+    8: '仙幻岛',
+    7: '破天城都',
+    6: '白青山脉',
+    5: '水月平原',
+    4: '大漠',
+    3: '御龙林',
+    2: '世界首领',
+    1: '活动',
+};
+
+function seasonName(s) {
+    return SEASON_NAMES[s] || 'Season ' + s;
+}
+
+function extractCardImage(path) {
+    if (!path) return null;
+    const match = path.match(/CollectionCard_3D_(\d+)/);
+    if (match) return 'https://game.gtimg.cn/images/bns/iconneo/collectioncard_' + match[1] + '.png';
+    return null;
+}
+
+function mapCollection(raw) {
+    const cards = [];
+    for (let i = 1; i <= 8; i++) {
+        const cardObj = raw['collection-card-' + i];
+        if (!cardObj) break;
+        if (typeof cardObj === 'object') {
+            cards.push({
+                id: cardObj.id,
+                alias: cardObj.alias || '',
+                item: cardObj.item || '',
+                imageUrl: extractCardImage(cardObj['card-image'] || cardObj['card-original-image-1']),
+                desc: cardObj['card-original-image-desc-1'] || '',
+                season: cardObj.season || null,
+                sortNo: cardObj['sort-no'] || 0,
+                requiredCount: raw['collection-card-count-' + i] || 1,
+                point: raw['collection-card-point-' + i] || 0,
+            });
+        } else {
+            cards.push({
+                alias: String(cardObj),
+                item: String(cardObj),
+                imageUrl: null,
+                desc: '',
+                season: null,
+                sortNo: 0,
+                requiredCount: raw['collection-card-count-' + i] || 1,
+                point: raw['collection-card-point-' + i] || 0,
+            });
+        }
+    }
+
+    const abilities = [];
+    for (let i = 1; i <= 6; i++) {
+        const abilityName = raw['ability-' + i];
+        if (!abilityName) break;
+        abilities.push({
+            name: abilityName,
+            value: raw['ability-base-value-' + i] || 0,
+            activatePointRange: raw['ability-activate-point-range-' + i] || 0,
+            percentRate: raw['ability-percent-rate-' + i] || 0,
+        });
+    }
+
+    const effects = [];
+    for (let i = 1; i <= 6; i++) {
+        const effectName = raw['effect-' + i];
+        if (!effectName) break;
+        effects.push({
+            name: effectName,
+            activatePointRange: raw['effect-activate-point-range-' + i] || 0,
+        });
+    }
+
+    return {
+        id: raw.id,
+        alias: raw.alias,
+        name: raw['collection-name'],
+        collectionSeason: raw['collection-season'],
+        collectionGrade: raw['collection-grade'],
+        collectionType: raw['collection-type'],
+        collectionActivatePoint: raw['collection-activate-point'],
+        mainImage: raw['main-image'],
+        cardCount: cards.length,
+        cards,
+        abilities,
+        effects,
+        completionReward: raw['completion-reward-item']
+            ? { name: raw['completion-reward-item'], count: raw['completion-reward-item-count'] || 1 }
+            : null,
+    };
+}
+
+createApp({
+    setup() {
+        const collections = ref([]);
+        const seasons = ref(Object.keys(SEASON_NAMES).map(Number).sort((a, b) => b - a));
+        const loading = ref(false);
+        const loadingMore = ref(false);
+        const hasMore = ref(true);
+        const searchQuery = ref('');
+        const currentSeason = ref(null);
+        const selectedCard = ref(null);
+        const sentinel = ref(null);
+        let currentPage = 1;
+        let searchTimer = null;
+        let observer = null;
+        const PAGE_SIZE = 10;
+
+        async function loadData(append = false) {
+            if (!append) {
+                currentPage = 1;
+                hasMore.value = true;
+                loading.value = true;
+            } else {
+                if (loadingMore.value || !hasMore.value) return;
+                loadingMore.value = true;
+            }
+
+            try {
+                const params = new URLSearchParams({
+                    page: currentPage,
+                    limit: PAGE_SIZE,
+                });
+                if (currentSeason.value !== null) {
+                    params.set('season', currentSeason.value);
+                }
+                if (searchQuery.value.trim()) {
+                    params.set('search', searchQuery.value.trim());
+                }
+
+                const res = await fetch('/api/card/collections?' + params);
+                const data = await res.json();
+                if (data.success) {
+                    const items = (data.data || []).map(mapCollection);
+                    if (append) {
+                        collections.value = [...collections.value, ...items];
+                    } else {
+                        collections.value = items;
+                    }
+                    hasMore.value = collections.value.length < data.total;
+                }
+            } catch (err) {
+                console.error('加载卡牌数据失败:', err);
+            } finally {
+                loading.value = false;
+                loadingMore.value = false;
+            }
+        }
+
+        async function loadMore() {
+            currentPage++;
+            await loadData(true);
+        }
+
+        function setupObserver() {
+            if (observer) observer.disconnect();
+            observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && hasMore.value && !loadingMore.value && !loading.value) {
+                    loadMore();
+                }
+            }, { rootMargin: '200px' });
+            if (sentinel.value) observer.observe(sentinel.value);
+        }
+
+        function selectSeason(s) {
+            if (currentSeason.value === s) return;
+            currentSeason.value = s;
+            loadData();
+        }
+
+        function onSearchInput() {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                loadData();
+            }, 300);
+        }
+
+        function openCardDetail(card) {
+            selectedCard.value = card;
+        }
+
+        onMounted(async () => {
+            await loadData();
+            nextTick(setupObserver);
+        });
+
+        onBeforeUnmount(() => {
+            if (observer) observer.disconnect();
+            clearTimeout(searchTimer);
+        });
+
+        return {
+            collections,
+            seasons,
+            loading,
+            loadingMore,
+            hasMore,
+            searchQuery,
+            currentSeason,
+            selectedCard,
+            sentinel,
+            selectSeason,
+            onSearchInput,
+            openCardDetail,
+            seasonName,
+            getAbilityName,
+        };
+    }
+}).mount('#app');
+    </script>
+}

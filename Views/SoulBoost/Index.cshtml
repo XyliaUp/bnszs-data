@@ -1,0 +1,168 @@
+@{
+    Layout = "~/Views/Layout.cshtml";
+    ViewData["Title"] = "灵魂战令";
+    ViewData["Nav"] = "soulboost";
+}
+
+<div id="app" class="soulboost-layout">
+    <div class="soulboost-top">
+        <div class="toggle-row">
+            <label class="toggle-label">
+                <input type="checkbox" v-model="showExpired" v-on:change="loadSeasons" />显示已过期的战令
+            </label>
+        </div>
+
+        <div v-if="loading" class="loading-spinner">
+            <div class="spinner"></div>
+            <span>加载中...</span>
+        </div>
+        <div v-else-if="seasons.length > 0" class="soulboost-list">
+            <div v-for="season in seasons" :key="season.id"
+                class="soulboost-card" :class="{ active: selectedId === season.id }"
+                v-on:click="toggleSeason(season)">
+                <div class="soulboost-card-name">{{ season["season-name-text"] }}</div>
+                <div class="soulboost-card-dates">{{ season["start-time"] }} ~ {{ season["end-time"] }}</div>
+            </div>
+        </div>
+
+        <div v-else class="empty-state">
+            <div class="icon">⚔️</div>
+            <p>暂无战令数据</p>
+        </div>
+    </div>
+
+    <div v-if="detail" class="soulboost-bottom">
+            <div class="soulboost-detail-header">
+                <div class="soulboost-detail-title">{{ detail.name }}</div>
+            </div>
+
+            <div class="soulboost-progress">
+                <div class="soulboost-progress-text">0 / {{ detail.maxPoint }} Points</div>
+                <div class="soulboost-progress-bar">
+                    <div class="soulboost-progress-fill" :style="{ width: '0%' }"></div>
+                </div>
+            </div>
+
+            <div class="soulboost-grades">
+                <div v-for="(grade, gi) in detail.grades" :key="gi" class="grade-card">
+                    <div class="grade-point">{{ grade.point }}</div>
+                    <div class="grade-rewards">
+                        <div class="grade-reward-section">
+                            <div class="grade-reward-grid">
+                                <div v-for="(item, ii) in grade.gradeReward" :key="'n'+ii" class="grade-reward-item"
+                                    v-on:mouseenter="onItemEnter($event, item.id)" v-on:mouseleave="onItemLeave">
+                                    <div class="reward-icon" :class="'grade-' + item.grade">
+                                        <img :src="getIcon(item.id)" :alt="item.name" />
+                                    </div>
+                                    <span class="reward-name" :class="'grade-' + item.grade">{{ item.name }}</span>
+                                    <span class="reward-count" v-if="item.count > 1">x{{ item.count }}</span>
+                                </div>
+                            </div>
+                            <div v-if="grade.bmGradeReward && grade.bmGradeReward.length > 0" class="grade-reward-divider"></div>
+                            <div v-if="grade.bmGradeReward && grade.bmGradeReward.length > 0" class="grade-reward-grid pass">
+                                <div v-for="(item, ii) in grade.bmGradeReward" :key="'p'+ii" class="grade-reward-item pass"
+                                    v-on:mouseenter="onItemEnter($event, item.id)" v-on:mouseleave="onItemLeave">
+                                    <div class="reward-icon pass" :class="'grade-' + item.grade">
+                                        <img :src="getIcon(item.id)" :alt="item.name" />
+                                    </div>
+                                    <span class="reward-name" :class="'grade-' + item.grade">{{ item.name }}</span>
+                                    <span class="reward-count" v-if="item.count > 1">x{{ item.count }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="soulboost-steps" v-if="detail.steps.length > 0">
+                <div class="step-tabs">
+                    <div v-for="step in detail.steps" :key="step.stepNumber"
+                        class="step-tab" :class="{ active: currentStep === step.stepNumber }"
+                        v-on:click="currentStep = step.stepNumber">
+                        {{ step.name }}
+                    </div>
+                </div>
+                <div class="step-tasks">
+                    <template v-for="step in detail.steps" :key="step.stepNumber">
+                        <div v-if="currentStep === step.stepNumber" class="task-list">
+                            <div v-for="(task, ti) in step.tasks" :key="ti" class="task-row">
+                                <div class="task-desc">{{ task.description || task.name }}</div>
+                                <div class="task-meta">
+                                    <span class="task-point" v-if="task.point">+{{ task.point }}pt</span>
+                                    <span class="task-goal" v-if="task.goalCount">0/{{ task.goalCount }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+const { createApp, ref, onMounted } = Vue;
+
+createApp({
+    setup() {
+        const seasons = ref([]);
+        const loading = ref(false);
+        const showExpired = ref(false);
+        const detail = ref(null);
+        const currentStep = ref(null);
+        const selectedId = ref(null);
+
+        async function loadSeasons() {
+            loading.value = true;
+            detail.value = null;
+            selectedId.value = null;
+            try {
+                const res = await fetch(`/api/soulboost/seasons?showExpired=${showExpired.value}`);
+                const data = await res.json();
+                if (data.success) {
+                    seasons.value = data.data || [];
+                }
+            } catch (err) {
+                console.error('加载战令数据失败:', err);
+            } finally {
+                loading.value = false;
+            }
+        }
+
+        async function toggleSeason(season) {
+            if (selectedId.value === season.id) {
+                selectedId.value = null;
+                detail.value = null;
+                return;
+            }
+            selectedId.value = season.id;
+            try {
+                const res = await fetch(`/api/soulboost/season/${season.id}`);
+                const data = await res.json();
+                if (data.success) {
+                    detail.value = data.data;
+                    if (data.data.steps && data.data.steps.length > 0) {
+                        currentStep.value = data.data.steps[0].stepNumber;
+                    }
+                }
+            } catch (err) {
+                console.error('加载战令详情失败:', err);
+            }
+        }
+
+        onMounted(loadSeasons);
+
+        function onItemEnter(e, itemId) {
+            showItemTooltip(itemId, 1, e.currentTarget);
+        }
+
+        function onItemLeave() {
+            hideItemTooltip();
+        }
+
+        return { seasons, loading, showExpired, detail, currentStep, selectedId, loadSeasons, toggleSeason, getIcon, onItemEnter, onItemLeave };
+    }
+}).mount('#app');
+    </script>
+}

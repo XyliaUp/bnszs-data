@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - 剑灵数据查询</title>
+    <link href="/static/css/item.css" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    @await RenderSectionAsync("Head", false)
+</head>
+<body>
+    <div class="-app">
+        <header class="header">
+            <div class="header-top">
+                <a href="/" class="logo">WIKI</a>
+                <nav class="header-nav">
+                    <a href="/item" class="nav-link @(ViewData["Nav"] is "item" ? "active" : "")">物品</a>
+                    <a href="/dungeon" class="nav-link @(ViewData["Nav"] is "dungeon" ? "active" : "")">奖励</a>
+                    <a href="/card" class="nav-link @(ViewData["Nav"] is "card" ? "active" : "")">图画册</a>
+                    <a href="/soulboost" class="nav-link @(ViewData["Nav"] is "soulboost" ? "active" : "")">灵魂战令</a>
+                </nav>
+            </div>
+        </header>
+
+        @RenderBody()
+
+        <footer class="footer">
+            <span>&copy; Xylia 2026</span>
+        </footer>
+    </div>
+
+    <script src="/static/js/item.js"></script>
+    @await RenderSectionAsync("Scripts", false)
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BnsDataWeb", "BnsDataWeb.csproj", "{CF8CB46B-ADC6-C1C5-E7F6-477454C8E293}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Preview.Core", "..\Preview.Core\Preview.Core.csproj", "{A246666D-2B9D-1733-B779-FCCB62A5F744}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Preview.UI", "..\Preview.UI\Preview.UI.csproj", "{E874B3DF-DDCE-4138-DC0D-A8C6D22847ED}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CF8CB46B-ADC6-C1C5-E7F6-477454C8E293}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF8CB46B-ADC6-C1C5-E7F6-477454C8E293}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF8CB46B-ADC6-C1C5-E7F6-477454C8E293}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF8CB46B-ADC6-C1C5-E7F6-477454C8E293}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A246666D-2B9D-1733-B779-FCCB62A5F744}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A246666D-2B9D-1733-B779-FCCB62A5F744}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A246666D-2B9D-1733-B779-FCCB62A5F744}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A246666D-2B9D-1733-B779-FCCB62A5F744}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E874B3DF-DDCE-4138-DC0D-A8C6D22847ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E874B3DF-DDCE-4138-DC0D-A8C6D22847ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E874B3DF-DDCE-4138-DC0D-A8C6D22847ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E874B3DF-DDCE-4138-DC0D-A8C6D22847ED}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E0D0E242-A6F1-4D68-A6AE-BDE507F8CF7F}
+	EndGlobalSection
+EndGlobal

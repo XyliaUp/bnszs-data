@@ -1,0 +1,70 @@
+@{
+    Layout = "~/Views/Layout.cshtml";
+    ViewData["Title"] = "物品视图";
+    ViewData["Nav"] = "item";
+}
+
+<div id="app">
+    <div class="class-selector">
+        <div class="class-icons">
+            <div class="class-icon" :class="{ active: !currentClass }" v-on:click="selectClass(null)">
+                <span style="font-size:11px;color:#8b949e;">全部</span>
+            </div>
+            <div v-for="cls in classes" :key="cls.key" class="class-icon" :class="{ active: currentClass === cls.key }"
+                v-on:click="selectClass(cls.key)">
+                <img :src="cls.iconUrl" :alt="cls.name" loading="lazy" />
+                <span class="class-name">{{ cls.name }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-tabs">
+        <button class="category-tab" :class="{ active: !currentCategory }" v-on:click="selectCategory(null)">全部</button>
+        <button v-for="cat in categories" :key="cat.key" class="category-tab" :class="{ active: currentCategory === cat.key }" 
+                v-on:click="selectCategory(cat.key)">{{ cat.name }}</button>
+    </div>
+
+    <div class="search-bar">
+        <input v-model="searchQuery" type="text" placeholder="搜索物品名称..." v-on:input="onSearchInput" />
+    </div>
+
+    <div class="items-container">
+        <div v-if="loading" class="loading-spinner">
+            <div class="spinner"></div>
+            <span>加载中...</span>
+        </div>
+
+        <template v-else-if="items.length > 0">
+            <div class="items-count">共 {{ totalItems }} 个物品</div>
+            <div class="items-grid">
+                <div v-for="item in items" :key="item.id" class="item-card" v-on:click="showItemTooltip(item.id)">
+                    <div class="item-icon-wrapper" :class="'grade-' + item.itemGrade">
+                        <img :src="getIcon(item.id)" alt="" loading="lazy"
+                            v-on:error="$event.target.style.display='none'" />
+                    </div>
+                    <div class="item-info">
+                        <div class="item-name" :class="'grade-' + item.itemGrade">{{ item.name }}</div>
+                        <div class="item-meta">{{ getCategoryName(item.equipType) }}</div>
+                    </div>
+                    <div class="item-id">#{{ item.id }}</div>
+                </div>
+            </div>
+        </template>
+
+        <div v-else class="no-results">
+            <div class="icon">📦</div>
+            <p>没有找到物品</p>
+        </div>
+    </div>
+
+    <div v-if="totalPages > 1" class="pagination">
+        <button :disabled="currentPage === 1" v-on:click="goToPage(currentPage - 1)">‹ 上一页</button>
+        <button v-for="page in visiblePages" :key="page" :class="{ active: page === currentPage }" v-on:click="goToPage(page)">{{ page }}</button>
+        <button :disabled="currentPage >= totalPages" v-on:click="goToPage(currentPage + 1)">下一页 ›</button>
+        <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="/static/js/itemlist.js"></script>
+}
