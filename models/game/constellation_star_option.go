@@ -1,0 +1,126 @@
+package game
+
+import (
+	"bnszs-data/models"
+)
+
+// ConstellationStarOption 模型
+type ConstellationStarOption struct {
+	models.Record
+	Id                              int16 `bns:"id;key:true;required:true;min:1;max:32767" json:"id" xml:"id,attr"`
+	Alias                           string `bns:"alias;required:true;max:70" json:"alias" xml:"alias,attr"`
+	ConstellationStarOptionAbility  ConstellationStarOptionAbility `bns:"ability" json:"ability" xml:"ability"`
+	ConstellationStarOptionEffect   ConstellationStarOptionEffect `bns:"effect" json:"effect" xml:"effect"`
+}
+
+// 指定表名
+func (ConstellationStarOption) TableName() string {
+	return "ConstellationStarOptionData.xml"
+}
+
+// 指定版本
+func (ConstellationStarOption) TableVersion() string {
+	return "2.0"
+}
+
+
+// ConstellationStarOptionAbility 子结构
+type ConstellationStarOptionAbility struct {
+	ModifyAbility              ConstellationStarOptionAbilityModifyAbility `bns:"modify-ability;max:0;default:none" json:"modify-ability" xml:"modify-ability,attr"`
+	ModifyAbilityValueMin      int32 `bns:"modify-ability-value-min;min:-2147483647;default:0" json:"modify-ability-value-min" xml:"modify-ability-value-min,attr"`
+	ModifyAbilityValueMax      int32 `bns:"modify-ability-value-max;min:-2147483647;default:0" json:"modify-ability-value-max" xml:"modify-ability-value-max,attr"`
+	ModifyAbilityBaseValueMin  int32 `bns:"modify-ability-base-value-min;min:-2147483647;default:0" json:"modify-ability-base-value-min" xml:"modify-ability-base-value-min,attr"`
+	ModifyAbilityBaseValueMax  int32 `bns:"modify-ability-base-value-max;min:-2147483647;default:0" json:"modify-ability-base-value-max" xml:"modify-ability-base-value-max,attr"`
+}
+
+// ConstellationStarOptionAbilityModifyAbility 枚举类型定义
+type ConstellationStarOptionAbilityModifyAbility string
+
+const (
+	ConstellationStarOptionAbilityModifyAbility_NONE ConstellationStarOptionAbilityModifyAbility = "none"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_POWER_CREATURE_MIN_MAX ConstellationStarOptionAbilityModifyAbility = "attack-power-creature-min-max"
+	ConstellationStarOptionAbilityModifyAbility_PVE_BOSS_LEVEL_NPC_ATTACK_POWER_CREATURE_MIN_MAX ConstellationStarOptionAbilityModifyAbility = "pve-boss-level-npc-attack-power-creature-min-max"
+	ConstellationStarOptionAbilityModifyAbility_PVP_ATTACK_POWER_CREATURE_MIN_MAX ConstellationStarOptionAbilityModifyAbility = "pvp-attack-power-creature-min-max"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_HIT_VALUE ConstellationStarOptionAbilityModifyAbility = "attack-hit-value"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_CRITICAL_VALUE ConstellationStarOptionAbilityModifyAbility = "attack-critical-value"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_CRITICAL_DAMAGE_VALUE ConstellationStarOptionAbilityModifyAbility = "attack-critical-damage-value"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_ATTRIBUTE_VALUE ConstellationStarOptionAbilityModifyAbility = "attack-attribute-value"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_PIERCE_VALUE ConstellationStarOptionAbilityModifyAbility = "attack-pierce-value"
+	ConstellationStarOptionAbilityModifyAbility_ABNORMAL_ATTACK_POWER_VALUE ConstellationStarOptionAbilityModifyAbility = "abnormal-attack-power-value"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_1_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-1-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_2_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-2-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_3_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-3-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_4_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-4-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_5_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-5-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_6_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-6-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_7_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-7-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_1_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-1-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_2_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-2-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_3_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-3-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_4_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-4-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_5_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-5-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_6_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-6-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_7_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-7-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_8_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-8-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_9_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-9-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_10_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-10-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_11_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-11-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_12_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-12-attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_MAX_HP ConstellationStarOptionAbilityModifyAbility = "max-hp"
+	ConstellationStarOptionAbilityModifyAbility_DEFEND_POWER_CREATURE_VALUE ConstellationStarOptionAbilityModifyAbility = "defend-power-creature-value"
+	ConstellationStarOptionAbilityModifyAbility_PVE_BOSS_LEVEL_NPC_DEFEND_POWER_CREATURE_VALUE ConstellationStarOptionAbilityModifyAbility = "pve-boss-level-npc-defend-power-creature-value"
+	ConstellationStarOptionAbilityModifyAbility_PVP_DEFEND_POWER_CREATURE_VALUE ConstellationStarOptionAbilityModifyAbility = "pvp-defend-power-creature-value"
+	ConstellationStarOptionAbilityModifyAbility_DEFEND_DODGE_VALUE ConstellationStarOptionAbilityModifyAbility = "defend-dodge-value"
+	ConstellationStarOptionAbilityModifyAbility_DEFEND_PARRY_VALUE ConstellationStarOptionAbilityModifyAbility = "defend-parry-value"
+	ConstellationStarOptionAbilityModifyAbility_DEFEND_CRITICAL_VALUE ConstellationStarOptionAbilityModifyAbility = "defend-critical-value"
+	ConstellationStarOptionAbilityModifyAbility_HP_REGEN ConstellationStarOptionAbilityModifyAbility = "hp-regen"
+	ConstellationStarOptionAbilityModifyAbility_HEAL_POWER_VALUE ConstellationStarOptionAbilityModifyAbility = "heal-power-value"
+	ConstellationStarOptionAbilityModifyAbility_ABNORMAL_DEFEND_POWER_VALUE ConstellationStarOptionAbilityModifyAbility = "abnormal-defend-power-value"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_1_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-1-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_2_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-2-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_3_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-3-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_4_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-4-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_5_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-5-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_6_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-6-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_RACE_TYPE_7_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "race-type-7-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_1_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-1-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_2_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-2-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_3_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-3-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_4_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-4-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_5_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-5-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_6_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-6-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_7_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-7-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_8_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-8-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_9_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-9-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_10_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-10-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_11_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-11-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTRIBUTE_TYPE_12_DEFEND_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attribute-type-12-defend-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_R_ATTACK_STIFF_DURATION_VALUE ConstellationStarOptionAbilityModifyAbility = "r-attack-stiff-duration-value"
+	ConstellationStarOptionAbilityModifyAbility_R_DEFEND_STIFF_DURATION_VALUE ConstellationStarOptionAbilityModifyAbility = "r-defend-stiff-duration-value"
+	ConstellationStarOptionAbilityModifyAbility_R_ATTACK_CONCENTRATE_VALUE ConstellationStarOptionAbilityModifyAbility = "r-attack-concentrate-value"
+	ConstellationStarOptionAbilityModifyAbility_R_AOE_DEFEND_POWER_VALUE ConstellationStarOptionAbilityModifyAbility = "r-aoe-defend-power-value"
+	ConstellationStarOptionAbilityModifyAbility_R_DEFEND_STRENGTH_CREATURE_VALUE ConstellationStarOptionAbilityModifyAbility = "r-defend-strength-creature-value"
+	ConstellationStarOptionAbilityModifyAbility_R_ATTACK_PRECISE_CREATURE_VALUE ConstellationStarOptionAbilityModifyAbility = "r-attack-precise-creature-value"
+	ConstellationStarOptionAbilityModifyAbility_R_ATTACK_AOE_PIERCE_VALUE ConstellationStarOptionAbilityModifyAbility = "r-attack-aoe-pierce-value"
+	ConstellationStarOptionAbilityModifyAbility_R_ATTACK_ABNORMAL_HIT_VALUE ConstellationStarOptionAbilityModifyAbility = "r-attack-abnormal-hit-value"
+	ConstellationStarOptionAbilityModifyAbility_R_DEFEND_ABNORMAL_DODGE_VALUE ConstellationStarOptionAbilityModifyAbility = "r-defend-abnormal-dodge-value"
+	ConstellationStarOptionAbilityModifyAbility_R_SUPPORT_POWER_VALUE ConstellationStarOptionAbilityModifyAbility = "r-support-power-value"
+	ConstellationStarOptionAbilityModifyAbility_DEFEND_CRITICAL_DAMAGE_VALUE ConstellationStarOptionAbilityModifyAbility = "defend-critical-damage-value"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_ATTRIBUTE_BASE_PERCENT ConstellationStarOptionAbilityModifyAbility = "attack-attribute-base-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_CRITICAL_DAMAGE_PERCENT ConstellationStarOptionAbilityModifyAbility = "attack-critical-damage-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_DAMAGE_MODIFY_PERCENT ConstellationStarOptionAbilityModifyAbility = "attack-damage-modify-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_CRITICAL_BASE_PERCENT ConstellationStarOptionAbilityModifyAbility = "attack-critical-base-percent"
+	ConstellationStarOptionAbilityModifyAbility_ATTACK_ABNORMAL_HIT_VALUE ConstellationStarOptionAbilityModifyAbility = "attack-abnormal-hit-value"
+	ConstellationStarOptionAbilityModifyAbility_DEFEND_ABNORMAL_RESISTANCE_VALUE ConstellationStarOptionAbilityModifyAbility = "defend-abnormal-resistance-value"
+)
+
+func (t *ConstellationStarOptionAbilityModifyAbility) UnmarshalText(text []byte) error {
+	*t = ConstellationStarOptionAbilityModifyAbility(string(text))
+	return nil
+}
+
+
+// ConstellationStarOptionEffect 子结构
+type ConstellationStarOptionEffect struct {
+	Effect  string `bns:"effect;max:0" json:"effect" xml:"effect,attr"`
+}

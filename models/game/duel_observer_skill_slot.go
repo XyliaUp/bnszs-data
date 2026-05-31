@@ -1,0 +1,320 @@
+package game
+
+import (
+	"bnszs-data/models"
+)
+
+// DuelObserverSkillSlot 模型
+type DuelObserverSkillSlot struct {
+	models.Record
+	Job                   models.JobSeq `bns:"job;required:true;max:0" json:"job" xml:"job,attr"`
+	Slot                  int32 `bns:"slot;required:true;max:20" json:"slot" xml:"slot,attr"`
+	Skill3                []string `bns:"skill3;repeat:40;max:0" json:"skill3" xml:"skill3,attr"`
+	UiActionAlias         []string `bns:"ui-action-alias;repeat:40;max:70" json:"ui-action-alias" xml:"ui-action-alias,attr"`
+	UiViewType            DuelObserverSkillSlotUiViewType `bns:"ui-view-type;max:0;default:none" json:"ui-view-type" xml:"ui-view-type,attr"`
+	UseUiContext          bool `bns:"use-ui-context;max:0;default:n" json:"use-ui-context" xml:"use-ui-context,attr"`
+	UseObserverOnly       bool `bns:"use-observer-only;max:0;default:n" json:"use-observer-only" xml:"use-observer-only,attr"`
+	UseUiDefenceSkill     bool `bns:"use-ui-defence-skill;max:0;default:y" json:"use-ui-defence-skill" xml:"use-ui-defence-skill,attr"`
+	ConditionCheck        bool `bns:"condition-check;max:0;default:n" json:"condition-check" xml:"condition-check,attr"`
+	ConditionCheckFlag    DuelObserverSkillSlotConditionCheckFlag `bns:"condition-check-flag;repeat:4;max:0;default:none" json:"condition-check-flag" xml:"condition-check-flag,attr"`
+	ConditionCheckFlagOp  DuelObserverSkillSlotConditionCheckFlagOp `bns:"condition-check-flag-op;max:0;default:or" json:"condition-check-flag-op" xml:"condition-check-flag-op,attr"`
+}
+
+// 指定表名
+func (DuelObserverSkillSlot) TableName() string {
+	return "DuelObserverSkillSlotData.xml"
+}
+
+// 指定版本
+func (DuelObserverSkillSlot) TableVersion() string {
+	return "0.12"
+}
+
+
+// DuelObserverSkillSlotUiViewType 枚举类型定义
+type DuelObserverSkillSlotUiViewType string
+
+const (
+	DuelObserverSkillSlotUiViewType_NONE DuelObserverSkillSlotUiViewType = "none"
+	DuelObserverSkillSlotUiViewType_CRITICAL DuelObserverSkillSlotUiViewType = "critical"
+	DuelObserverSkillSlotUiViewType_MAIN DuelObserverSkillSlotUiViewType = "main"
+)
+
+func (t *DuelObserverSkillSlotUiViewType) UnmarshalText(text []byte) error {
+	*t = DuelObserverSkillSlotUiViewType(string(text))
+	return nil
+}
+
+
+// DuelObserverSkillSlotConditionCheckFlag 枚举类型定义
+type DuelObserverSkillSlotConditionCheckFlag string
+
+const (
+	DuelObserverSkillSlotConditionCheckFlag_NONE DuelObserverSkillSlotConditionCheckFlag = "none"
+	DuelObserverSkillSlotConditionCheckFlag_STUN DuelObserverSkillSlotConditionCheckFlag = "stun"
+	DuelObserverSkillSlotConditionCheckFlag_AIRDASH DuelObserverSkillSlotConditionCheckFlag = "airdash"
+	DuelObserverSkillSlotConditionCheckFlag_KNOCKBACK DuelObserverSkillSlotConditionCheckFlag = "knockback"
+	DuelObserverSkillSlotConditionCheckFlag_BIND_PHANTOM DuelObserverSkillSlotConditionCheckFlag = "bind-phantom"
+	DuelObserverSkillSlotConditionCheckFlag_LINK DuelObserverSkillSlotConditionCheckFlag = "link"
+	DuelObserverSkillSlotConditionCheckFlag_DETECTION DuelObserverSkillSlotConditionCheckFlag = "detection"
+	DuelObserverSkillSlotConditionCheckFlag_INTERNAL_INJURY DuelObserverSkillSlotConditionCheckFlag = "internal-injury"
+	DuelObserverSkillSlotConditionCheckFlag_IMMEDIATELY_EXEC DuelObserverSkillSlotConditionCheckFlag = "immediately-exec"
+	DuelObserverSkillSlotConditionCheckFlag_CONCENTRATION DuelObserverSkillSlotConditionCheckFlag = "concentration"
+	DuelObserverSkillSlotConditionCheckFlag_INFINITY_SHOT DuelObserverSkillSlotConditionCheckFlag = "infinity-shot"
+	DuelObserverSkillSlotConditionCheckFlag_DOWN DuelObserverSkillSlotConditionCheckFlag = "down"
+	DuelObserverSkillSlotConditionCheckFlag_SWOON DuelObserverSkillSlotConditionCheckFlag = "swoon"
+	DuelObserverSkillSlotConditionCheckFlag_DEFENCE DuelObserverSkillSlotConditionCheckFlag = "defence"
+	DuelObserverSkillSlotConditionCheckFlag_KNEEL DuelObserverSkillSlotConditionCheckFlag = "kneel"
+	DuelObserverSkillSlotConditionCheckFlag_PROVOCATION DuelObserverSkillSlotConditionCheckFlag = "provocation"
+	DuelObserverSkillSlotConditionCheckFlag_MIDAIR_1 DuelObserverSkillSlotConditionCheckFlag = "midair-1"
+	DuelObserverSkillSlotConditionCheckFlag_MIDAIR_2 DuelObserverSkillSlotConditionCheckFlag = "midair-2"
+	DuelObserverSkillSlotConditionCheckFlag_MIDAIR_3 DuelObserverSkillSlotConditionCheckFlag = "midair-3"
+	DuelObserverSkillSlotConditionCheckFlag_FROSTBITE DuelObserverSkillSlotConditionCheckFlag = "frostbite"
+	DuelObserverSkillSlotConditionCheckFlag_MAGNETIC_SEAL DuelObserverSkillSlotConditionCheckFlag = "magnetic-seal"
+	DuelObserverSkillSlotConditionCheckFlag_FAST_FREEZING DuelObserverSkillSlotConditionCheckFlag = "fast-freezing"
+	DuelObserverSkillSlotConditionCheckFlag_RUPTURE DuelObserverSkillSlotConditionCheckFlag = "rupture"
+	DuelObserverSkillSlotConditionCheckFlag_IMPREGNABILITY DuelObserverSkillSlotConditionCheckFlag = "impregnability"
+	DuelObserverSkillSlotConditionCheckFlag_PRICKBLOOD DuelObserverSkillSlotConditionCheckFlag = "prickblood"
+	DuelObserverSkillSlotConditionCheckFlag_WILDFIRE_1 DuelObserverSkillSlotConditionCheckFlag = "wildfire-1"
+	DuelObserverSkillSlotConditionCheckFlag_WILDFIRE_2 DuelObserverSkillSlotConditionCheckFlag = "wildfire-2"
+	DuelObserverSkillSlotConditionCheckFlag_WILDFIRE_3 DuelObserverSkillSlotConditionCheckFlag = "wildfire-3"
+	DuelObserverSkillSlotConditionCheckFlag_HIDE DuelObserverSkillSlotConditionCheckFlag = "hide"
+	DuelObserverSkillSlotConditionCheckFlag_BURROW DuelObserverSkillSlotConditionCheckFlag = "burrow"
+	DuelObserverSkillSlotConditionCheckFlag_SMOKESCREEN DuelObserverSkillSlotConditionCheckFlag = "smokescreen"
+	DuelObserverSkillSlotConditionCheckFlag_EMBERS DuelObserverSkillSlotConditionCheckFlag = "embers"
+	DuelObserverSkillSlotConditionCheckFlag_POISON DuelObserverSkillSlotConditionCheckFlag = "poison"
+	DuelObserverSkillSlotConditionCheckFlag_APPLIED_POISON DuelObserverSkillSlotConditionCheckFlag = "applied-poison"
+	DuelObserverSkillSlotConditionCheckFlag_SPIDER_WEB DuelObserverSkillSlotConditionCheckFlag = "spider-web"
+	DuelObserverSkillSlotConditionCheckFlag_TIME_BOMB DuelObserverSkillSlotConditionCheckFlag = "time-bomb"
+	DuelObserverSkillSlotConditionCheckFlag_DEFENCE_BLOCK DuelObserverSkillSlotConditionCheckFlag = "defence-block"
+	DuelObserverSkillSlotConditionCheckFlag_DASH_BLOCK DuelObserverSkillSlotConditionCheckFlag = "dash-block"
+	DuelObserverSkillSlotConditionCheckFlag_DEXTERITY DuelObserverSkillSlotConditionCheckFlag = "dexterity"
+	DuelObserverSkillSlotConditionCheckFlag_SOULBLADE_1 DuelObserverSkillSlotConditionCheckFlag = "soulblade-1"
+	DuelObserverSkillSlotConditionCheckFlag_SOULBLADE_2 DuelObserverSkillSlotConditionCheckFlag = "soulblade-2"
+	DuelObserverSkillSlotConditionCheckFlag_SOULBLADE_3 DuelObserverSkillSlotConditionCheckFlag = "soulblade-3"
+	DuelObserverSkillSlotConditionCheckFlag_JOINT DuelObserverSkillSlotConditionCheckFlag = "joint"
+	DuelObserverSkillSlotConditionCheckFlag_FLYDRAGON DuelObserverSkillSlotConditionCheckFlag = "flydragon"
+	DuelObserverSkillSlotConditionCheckFlag_LANDDRAGON DuelObserverSkillSlotConditionCheckFlag = "landdragon"
+	DuelObserverSkillSlotConditionCheckFlag_SILVERWEB_1 DuelObserverSkillSlotConditionCheckFlag = "silverweb-1"
+	DuelObserverSkillSlotConditionCheckFlag_SILVERWEB_2 DuelObserverSkillSlotConditionCheckFlag = "silverweb-2"
+	DuelObserverSkillSlotConditionCheckFlag_JUSTGUARD DuelObserverSkillSlotConditionCheckFlag = "justguard"
+	DuelObserverSkillSlotConditionCheckFlag_FORCE_FLAG_1 DuelObserverSkillSlotConditionCheckFlag = "force-flag-1"
+	DuelObserverSkillSlotConditionCheckFlag_FORCE_FLAG_2 DuelObserverSkillSlotConditionCheckFlag = "force-flag-2"
+	DuelObserverSkillSlotConditionCheckFlag_FORCE_FLAG_3 DuelObserverSkillSlotConditionCheckFlag = "force-flag-3"
+	DuelObserverSkillSlotConditionCheckFlag_CATCHSHIELD DuelObserverSkillSlotConditionCheckFlag = "catchshield"
+	DuelObserverSkillSlotConditionCheckFlag_POUNDSHORT DuelObserverSkillSlotConditionCheckFlag = "poundshort"
+	DuelObserverSkillSlotConditionCheckFlag_AXECHOPSHORT DuelObserverSkillSlotConditionCheckFlag = "axechopshort"
+	DuelObserverSkillSlotConditionCheckFlag_SWINGSTRIKESHORT DuelObserverSkillSlotConditionCheckFlag = "swingstrikeshort"
+	DuelObserverSkillSlotConditionCheckFlag_CHILBLAIN DuelObserverSkillSlotConditionCheckFlag = "chilblain"
+	DuelObserverSkillSlotConditionCheckFlag_FRONTDOWN DuelObserverSkillSlotConditionCheckFlag = "frontdown"
+	DuelObserverSkillSlotConditionCheckFlag_BLEEDING DuelObserverSkillSlotConditionCheckFlag = "bleeding"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_1 DuelObserverSkillSlotConditionCheckFlag = "npc-state-1"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_2 DuelObserverSkillSlotConditionCheckFlag = "npc-state-2"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_3 DuelObserverSkillSlotConditionCheckFlag = "npc-state-3"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_4 DuelObserverSkillSlotConditionCheckFlag = "npc-state-4"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_5 DuelObserverSkillSlotConditionCheckFlag = "npc-state-5"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_6 DuelObserverSkillSlotConditionCheckFlag = "npc-state-6"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_7 DuelObserverSkillSlotConditionCheckFlag = "npc-state-7"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_STATE_8 DuelObserverSkillSlotConditionCheckFlag = "npc-state-8"
+	DuelObserverSkillSlotConditionCheckFlag_HARDWALL_BREAK DuelObserverSkillSlotConditionCheckFlag = "hardwall-break"
+	DuelObserverSkillSlotConditionCheckFlag_REACT_LINK DuelObserverSkillSlotConditionCheckFlag = "react-link"
+	DuelObserverSkillSlotConditionCheckFlag_COUNTER DuelObserverSkillSlotConditionCheckFlag = "counter"
+	DuelObserverSkillSlotConditionCheckFlag_SHADOW DuelObserverSkillSlotConditionCheckFlag = "Shadow"
+	DuelObserverSkillSlotConditionCheckFlag_SHURIKEN DuelObserverSkillSlotConditionCheckFlag = "Shuriken"
+	DuelObserverSkillSlotConditionCheckFlag_INSTANTKICK DuelObserverSkillSlotConditionCheckFlag = "Instantkick"
+	DuelObserverSkillSlotConditionCheckFlag_HYPERKICK DuelObserverSkillSlotConditionCheckFlag = "Hyperkick"
+	DuelObserverSkillSlotConditionCheckFlag_SAVER DuelObserverSkillSlotConditionCheckFlag = "Saver"
+	DuelObserverSkillSlotConditionCheckFlag_HEARTSTAB DuelObserverSkillSlotConditionCheckFlag = "HeartStab"
+	DuelObserverSkillSlotConditionCheckFlag_LEAFDODGE DuelObserverSkillSlotConditionCheckFlag = "LeafDodge"
+	DuelObserverSkillSlotConditionCheckFlag_DRAGONKICK DuelObserverSkillSlotConditionCheckFlag = "DragonKick"
+	DuelObserverSkillSlotConditionCheckFlag_BURSTBLOW DuelObserverSkillSlotConditionCheckFlag = "BurstBlow"
+	DuelObserverSkillSlotConditionCheckFlag_BLOOD DuelObserverSkillSlotConditionCheckFlag = "Blood"
+	DuelObserverSkillSlotConditionCheckFlag_BLOODFULLSTACK DuelObserverSkillSlotConditionCheckFlag = "BloodFullStack"
+	DuelObserverSkillSlotConditionCheckFlag_POISON2 DuelObserverSkillSlotConditionCheckFlag = "Poison2"
+	DuelObserverSkillSlotConditionCheckFlag_POISON2FULLSTACK DuelObserverSkillSlotConditionCheckFlag = "Poison2FullStack"
+	DuelObserverSkillSlotConditionCheckFlag_TANKINGDRAIN DuelObserverSkillSlotConditionCheckFlag = "TankingDrain"
+	DuelObserverSkillSlotConditionCheckFlag_EMBERFULLSTACK DuelObserverSkillSlotConditionCheckFlag = "EmberFullStack"
+	DuelObserverSkillSlotConditionCheckFlag_POISONFULLSTACK DuelObserverSkillSlotConditionCheckFlag = "PoisonFullStack"
+	DuelObserverSkillSlotConditionCheckFlag_FIREBIT DuelObserverSkillSlotConditionCheckFlag = "FireBit"
+	DuelObserverSkillSlotConditionCheckFlag_FIREBITFULLSTACK DuelObserverSkillSlotConditionCheckFlag = "FireBitFullStack"
+	DuelObserverSkillSlotConditionCheckFlag_ICEBIT DuelObserverSkillSlotConditionCheckFlag = "IceBit"
+	DuelObserverSkillSlotConditionCheckFlag_HOLE DuelObserverSkillSlotConditionCheckFlag = "Hole"
+	DuelObserverSkillSlotConditionCheckFlag_HOLEFULLSTACK DuelObserverSkillSlotConditionCheckFlag = "HoleFullStack"
+	DuelObserverSkillSlotConditionCheckFlag_BUBBLE DuelObserverSkillSlotConditionCheckFlag = "Bubble"
+	DuelObserverSkillSlotConditionCheckFlag_SWALLOW DuelObserverSkillSlotConditionCheckFlag = "Swallow"
+	DuelObserverSkillSlotConditionCheckFlag_FIREBIT2 DuelObserverSkillSlotConditionCheckFlag = "FireBit2"
+	DuelObserverSkillSlotConditionCheckFlag_ICEBIT2 DuelObserverSkillSlotConditionCheckFlag = "IceBit2"
+	DuelObserverSkillSlotConditionCheckFlag_ICEBITFULLSTACK DuelObserverSkillSlotConditionCheckFlag = "IceBitFullStack"
+	DuelObserverSkillSlotConditionCheckFlag_FIREWALL1 DuelObserverSkillSlotConditionCheckFlag = "FireWall1"
+	DuelObserverSkillSlotConditionCheckFlag_FIREWALL2 DuelObserverSkillSlotConditionCheckFlag = "FireWall2"
+	DuelObserverSkillSlotConditionCheckFlag_FIREWALL3 DuelObserverSkillSlotConditionCheckFlag = "FireWall3"
+	DuelObserverSkillSlotConditionCheckFlag_FIREWALL4 DuelObserverSkillSlotConditionCheckFlag = "FireWall4"
+	DuelObserverSkillSlotConditionCheckFlag_HIGHKICK DuelObserverSkillSlotConditionCheckFlag = "HighKick"
+	DuelObserverSkillSlotConditionCheckFlag_ABDOMEN DuelObserverSkillSlotConditionCheckFlag = "Abdomen"
+	DuelObserverSkillSlotConditionCheckFlag_SHORTBURST DuelObserverSkillSlotConditionCheckFlag = "ShortBurst"
+	DuelObserverSkillSlotConditionCheckFlag_MARTIALFULLHIT DuelObserverSkillSlotConditionCheckFlag = "MartialFullHit"
+	DuelObserverSkillSlotConditionCheckFlag_SMASH DuelObserverSkillSlotConditionCheckFlag = "Smash"
+	DuelObserverSkillSlotConditionCheckFlag_HOLE1 DuelObserverSkillSlotConditionCheckFlag = "Hole1"
+	DuelObserverSkillSlotConditionCheckFlag_HOLE2 DuelObserverSkillSlotConditionCheckFlag = "Hole2"
+	DuelObserverSkillSlotConditionCheckFlag_HOLE3 DuelObserverSkillSlotConditionCheckFlag = "Hole3"
+	DuelObserverSkillSlotConditionCheckFlag_TARGETHOLE1 DuelObserverSkillSlotConditionCheckFlag = "TargetHole1"
+	DuelObserverSkillSlotConditionCheckFlag_TARGETHOLE2 DuelObserverSkillSlotConditionCheckFlag = "TargetHole2"
+	DuelObserverSkillSlotConditionCheckFlag_TARGETHOLE3 DuelObserverSkillSlotConditionCheckFlag = "TargetHole3"
+	DuelObserverSkillSlotConditionCheckFlag_HORNET DuelObserverSkillSlotConditionCheckFlag = "Hornet"
+	DuelObserverSkillSlotConditionCheckFlag_MORNINGGLORY DuelObserverSkillSlotConditionCheckFlag = "MorningGlory"
+	DuelObserverSkillSlotConditionCheckFlag_CANNOT_RESURRECT DuelObserverSkillSlotConditionCheckFlag = "cannot-resurrect"
+	DuelObserverSkillSlotConditionCheckFlag_ENABLE_GUILD_BATTLE_FIELD DuelObserverSkillSlotConditionCheckFlag = "enable-guild-battle-field"
+	DuelObserverSkillSlotConditionCheckFlag_IMMUNE_LINK DuelObserverSkillSlotConditionCheckFlag = "Immune-link"
+	DuelObserverSkillSlotConditionCheckFlag_GHOSTX0 DuelObserverSkillSlotConditionCheckFlag = "GhostX0"
+	DuelObserverSkillSlotConditionCheckFlag_GHOSTX1 DuelObserverSkillSlotConditionCheckFlag = "GhostX1"
+	DuelObserverSkillSlotConditionCheckFlag_GHOSTX2 DuelObserverSkillSlotConditionCheckFlag = "GhostX2"
+	DuelObserverSkillSlotConditionCheckFlag_GHOSTX3 DuelObserverSkillSlotConditionCheckFlag = "GhostX3"
+	DuelObserverSkillSlotConditionCheckFlag_THORNBUS DuelObserverSkillSlotConditionCheckFlag = "Thornbus"
+	DuelObserverSkillSlotConditionCheckFlag_BLOODBURST DuelObserverSkillSlotConditionCheckFlag = "BloodBurst"
+	DuelObserverSkillSlotConditionCheckFlag_ADVENTMARK1 DuelObserverSkillSlotConditionCheckFlag = "AdventMark1"
+	DuelObserverSkillSlotConditionCheckFlag_ADVENTMARK2 DuelObserverSkillSlotConditionCheckFlag = "AdventMark2"
+	DuelObserverSkillSlotConditionCheckFlag_HYPERMOVE DuelObserverSkillSlotConditionCheckFlag = "HyperMove"
+	DuelObserverSkillSlotConditionCheckFlag_TALISMAN DuelObserverSkillSlotConditionCheckFlag = "Talisman"
+	DuelObserverSkillSlotConditionCheckFlag_SPECTOR01 DuelObserverSkillSlotConditionCheckFlag = "Spector01"
+	DuelObserverSkillSlotConditionCheckFlag_SPECTOR02 DuelObserverSkillSlotConditionCheckFlag = "Spector02"
+	DuelObserverSkillSlotConditionCheckFlag_SPECTOR03 DuelObserverSkillSlotConditionCheckFlag = "Spector03"
+	DuelObserverSkillSlotConditionCheckFlag_PHANTOMSOUL DuelObserverSkillSlotConditionCheckFlag = "Phantomsoul"
+	DuelObserverSkillSlotConditionCheckFlag_BLUESKY DuelObserverSkillSlotConditionCheckFlag = "BlueSky"
+	DuelObserverSkillSlotConditionCheckFlag_EGOAUTOPARRY DuelObserverSkillSlotConditionCheckFlag = "EgoAutoParry"
+	DuelObserverSkillSlotConditionCheckFlag_PIERCE DuelObserverSkillSlotConditionCheckFlag = "Pierce"
+	DuelObserverSkillSlotConditionCheckFlag_BURN DuelObserverSkillSlotConditionCheckFlag = "burn"
+	DuelObserverSkillSlotConditionCheckFlag_ATTACKGLIDE DuelObserverSkillSlotConditionCheckFlag = "AttackGlide"
+	DuelObserverSkillSlotConditionCheckFlag_SECONDGAUGESTOPPED DuelObserverSkillSlotConditionCheckFlag = "SecondGaugeStopped"
+	DuelObserverSkillSlotConditionCheckFlag_BIGBOSSJUMP DuelObserverSkillSlotConditionCheckFlag = "BigBossJump"
+	DuelObserverSkillSlotConditionCheckFlag_BIGBOSSSTATE_1 DuelObserverSkillSlotConditionCheckFlag = "BigBossState-1"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_1 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-1"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_2 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-2"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_3 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-3"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_4 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-4"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_5 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-5"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_6 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-6"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_7 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-7"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_8 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-8"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_9 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-9"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_10 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-10"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_11 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-11"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_12 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-12"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_13 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-13"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_14 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-14"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_15 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-15"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_16 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-16"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_17 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-17"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_18 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-18"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_19 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-19"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_20 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-20"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_21 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-21"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_22 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-22"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_23 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-23"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_24 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-24"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_25 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-25"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_26 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-26"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_27 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-27"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_28 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-28"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_29 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-29"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_30 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-30"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_31 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-31"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_32 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-32"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_33 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-33"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_34 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-34"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_35 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-35"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_36 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-36"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_37 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-37"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_38 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-38"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_39 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-39"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_40 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-40"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_41 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-41"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_42 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-42"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_43 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-43"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_44 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-44"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_45 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-45"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_46 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-46"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_47 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-47"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_48 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-48"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_49 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-49"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_50 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-50"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_51 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-51"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_52 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-52"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_53 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-53"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_54 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-54"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_55 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-55"
+	DuelObserverSkillSlotConditionCheckFlag_JOBSKILLFLAG_56 DuelObserverSkillSlotConditionCheckFlag = "JobSkillFlag-56"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_1 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-1"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_2 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-2"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_3 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-3"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_4 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-4"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_5 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-5"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_6 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-6"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_7 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-7"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_8 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-8"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_9 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-9"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_10 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-10"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_11 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-11"
+	DuelObserverSkillSlotConditionCheckFlag_NPC_SKILL_12 DuelObserverSkillSlotConditionCheckFlag = "npc-skill-12"
+	DuelObserverSkillSlotConditionCheckFlag_STUN_MISS DuelObserverSkillSlotConditionCheckFlag = "stun-miss"
+	DuelObserverSkillSlotConditionCheckFlag_DOWN_MISS DuelObserverSkillSlotConditionCheckFlag = "down-miss"
+	DuelObserverSkillSlotConditionCheckFlag_STRUGGLE DuelObserverSkillSlotConditionCheckFlag = "Struggle"
+	DuelObserverSkillSlotConditionCheckFlag_BOUTIQUEFREE DuelObserverSkillSlotConditionCheckFlag = "boutiquefree"
+	DuelObserverSkillSlotConditionCheckFlag_TUMBLING_BLOCK DuelObserverSkillSlotConditionCheckFlag = "tumbling-block"
+	DuelObserverSkillSlotConditionCheckFlag_PEACEAREA DuelObserverSkillSlotConditionCheckFlag = "PeaceArea"
+	DuelObserverSkillSlotConditionCheckFlag_PERFECT_DODGED DuelObserverSkillSlotConditionCheckFlag = "perfect-dodged"
+	DuelObserverSkillSlotConditionCheckFlag_KNEEL_MISS DuelObserverSkillSlotConditionCheckFlag = "kneel-miss"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_1 DuelObserverSkillSlotConditionCheckFlag = "glyph-1"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_2 DuelObserverSkillSlotConditionCheckFlag = "glyph-2"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_3 DuelObserverSkillSlotConditionCheckFlag = "glyph-3"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_4 DuelObserverSkillSlotConditionCheckFlag = "glyph-4"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_5 DuelObserverSkillSlotConditionCheckFlag = "glyph-5"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_6 DuelObserverSkillSlotConditionCheckFlag = "glyph-6"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_7 DuelObserverSkillSlotConditionCheckFlag = "glyph-7"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_8 DuelObserverSkillSlotConditionCheckFlag = "glyph-8"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_9 DuelObserverSkillSlotConditionCheckFlag = "glyph-9"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_10 DuelObserverSkillSlotConditionCheckFlag = "glyph-10"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_11 DuelObserverSkillSlotConditionCheckFlag = "glyph-11"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_12 DuelObserverSkillSlotConditionCheckFlag = "glyph-12"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_13 DuelObserverSkillSlotConditionCheckFlag = "glyph-13"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_14 DuelObserverSkillSlotConditionCheckFlag = "glyph-14"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_15 DuelObserverSkillSlotConditionCheckFlag = "glyph-15"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_16 DuelObserverSkillSlotConditionCheckFlag = "glyph-16"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_17 DuelObserverSkillSlotConditionCheckFlag = "glyph-17"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_18 DuelObserverSkillSlotConditionCheckFlag = "glyph-18"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_19 DuelObserverSkillSlotConditionCheckFlag = "glyph-19"
+	DuelObserverSkillSlotConditionCheckFlag_GLYPH_20 DuelObserverSkillSlotConditionCheckFlag = "glyph-20"
+	DuelObserverSkillSlotConditionCheckFlag_BREAK_1 DuelObserverSkillSlotConditionCheckFlag = "Break-1"
+	DuelObserverSkillSlotConditionCheckFlag_BREAK_2 DuelObserverSkillSlotConditionCheckFlag = "Break-2"
+	DuelObserverSkillSlotConditionCheckFlag_BREAK_3 DuelObserverSkillSlotConditionCheckFlag = "Break-3"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_1 DuelObserverSkillSlotConditionCheckFlag = "condition-event-1"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_2 DuelObserverSkillSlotConditionCheckFlag = "condition-event-2"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_3 DuelObserverSkillSlotConditionCheckFlag = "condition-event-3"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_4 DuelObserverSkillSlotConditionCheckFlag = "condition-event-4"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_5 DuelObserverSkillSlotConditionCheckFlag = "condition-event-5"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_6 DuelObserverSkillSlotConditionCheckFlag = "condition-event-6"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_7 DuelObserverSkillSlotConditionCheckFlag = "condition-event-7"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_8 DuelObserverSkillSlotConditionCheckFlag = "condition-event-8"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_9 DuelObserverSkillSlotConditionCheckFlag = "condition-event-9"
+	DuelObserverSkillSlotConditionCheckFlag_CONDITION_EVENT_10 DuelObserverSkillSlotConditionCheckFlag = "condition-event-10"
+	DuelObserverSkillSlotConditionCheckFlag_LINKED DuelObserverSkillSlotConditionCheckFlag = "linked"
+)
+
+func (t *DuelObserverSkillSlotConditionCheckFlag) UnmarshalText(text []byte) error {
+	*t = DuelObserverSkillSlotConditionCheckFlag(string(text))
+	return nil
+}
+
+
+// DuelObserverSkillSlotConditionCheckFlagOp 枚举类型定义
+type DuelObserverSkillSlotConditionCheckFlagOp string
+
+const (
+	DuelObserverSkillSlotConditionCheckFlagOp_OR DuelObserverSkillSlotConditionCheckFlagOp = "or"
+	DuelObserverSkillSlotConditionCheckFlagOp_AND DuelObserverSkillSlotConditionCheckFlagOp = "and"
+)
+
+func (t *DuelObserverSkillSlotConditionCheckFlagOp) UnmarshalText(text []byte) error {
+	*t = DuelObserverSkillSlotConditionCheckFlagOp(string(text))
+	return nil
+}
+
