@@ -31,6 +31,7 @@
 	<ItemGroup>
 		<EmbeddedResource Include="Views\static\**" />
 		<None Include="RewardConfig.json" CopyToOutputDirectory="PreserveNewest" />
+		<None Include="Data\ItemGraph\**" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 </Project>

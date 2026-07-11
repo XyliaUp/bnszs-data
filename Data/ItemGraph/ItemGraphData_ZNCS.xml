@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<table release-module="ItemData" release-side="client" type="item-graph" version="2.0">
+  <!-- ItemGraphData_ZNCS.xml -->
+
+  <!-- Weapon -->
+  <record column="0" row="23" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2692" type="seed" />
+  <record column="0" row="22" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2724" type="seed" />
+  <record column="0" row="21" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2693_021" type="seed" />
+  <record column="0" row="20" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2725" type="seed" />
+  <record column="0" row="19" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2702" type="seed" />
+  <record column="0" row="18" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2731" type="seed" />
+  <record column="0" row="17" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2698" type="seed" />
+  <record column="0" row="16" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2732" type="seed" />
+  <record column="0" row="15" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2699" type="seed" />
+  <record column="0" row="14" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2733" type="seed" />
+  <record column="0" row="13" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2710" type="seed" />
+  <record column="0" row="11" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2711" type="seed" />
+  <record column="0" row="10" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2712" type="seed" />
+  <record column="0" row="9" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2713" type="seed" />
+  <record column="0" row="8" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2714" type="seed" />
+  <record column="0" row="7" growth-category="etc1" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2715" type="seed" />
+  <record column="1" row="18" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2697_031" type="seed" />
+  <record column="1" row="13" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2743" type="seed" use-improve="y" />
+  <record column="1" row="12" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2744" type="seed" use-improve="y" />
+  <record column="1" row="11" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2745" type="seed" use-improve="y" />
+  <record column="2" row="11" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2700" type="seed" use-improve="y" />
+  <record column="2" row="10" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2701" type="seed" use-improve="y" />
+  <record column="2" row="9" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2746" type="seed" use-improve="y" />
+  <record column="2" row="6" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2718" type="seed" use-improve="y" />
+  <record column="2" row="5" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2719" type="seed" use-improve="y" />
+  <record column="2" row="4" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2747" type="seed" use-improve="y" />
+  <!--
+	<record column="3" row="4" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2741" type="seed" use-improve="y" />
+	<record column="3" row="3" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2742" type="seed" use-improve="y" />
+	<record column="3" row="2" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2748" type="seed" use-improve="y" />
+	<record column="4" row="3" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2722" type="seed" use-improve="y" />
+	<record column="4" row="3" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2723" type="seed" use-improve="y" />
+	<record column="4" row="1" growth-category="dungeon" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2737" type="seed" use-improve="y" />
+-->
+  <record column="5" row="3" growth-category="attribute" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2734" type="seed" use-improve="y" />
+  <record column="5" row="2" growth-category="attribute" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2738" type="seed" use-improve="y" />
+  <record column="5" row="1" growth-category="attribute" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2749" type="seed" use-improve="y" />
+  <record column="5" row="0" growth-category="attribute" item-equip-type="weapon" node-type="seed-normal" seed-item-1="General_Weapon_Sword_2750" type="seed" use-improve="y" />
+
+
+  <!-- Necklace -->
+  <record column="0" row="12" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3029_021" type="seed" use-improve="y" />
+  <record column="0" row="11" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3029_022" type="seed" use-improve="y" />
+  <record column="0" row="10" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3029_023" type="seed" use-improve="y" />
+  <record column="1" row="10" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3029_031" type="seed" use-improve="y" />
+  <record column="1" row="9" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3029_032" type="seed" use-improve="y" />
+  <record column="1" row="8" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3029_033" type="seed" use-improve="y" />
+  <record column="2" row="6" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3014_021" type="seed" use-improve="y" />
+  <record column="2" row="5" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3014_022" type="seed" use-improve="y" />
+  <record column="2" row="4" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3014_023" type="seed" use-improve="y" />
+  <record column="3" row="4" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3021_031" type="seed" use-improve="y" />
+  <record column="3" row="3" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_S1_3021_031" type="seed" use-improve="y" />
+  <record column="3" row="2" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_S2_3021_031" type="seed" use-improve="y" />
+  <record column="4" row="2" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_3023_041" type="seed" use-improve="y" />
+  <record column="4" row="1" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_S1_3023_041" type="seed" use-improve="y" />
+  <record column="4" row="0" growth-category="dungeon" item-equip-type="Necklace" node-type="seed-normal" seed-item-1="General_Accessory_Necklace_S2_3023_041" type="seed" use-improve="y" />
+
+</table>
